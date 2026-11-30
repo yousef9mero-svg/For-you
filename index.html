@@ -1,201 +1,32 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<title>موقع حب 💖</title>
-
-<style>
-body {
-  margin: 0;
-  overflow: hidden;
-  font-family: Arial;
-  text-align: center;
-  background: linear-gradient(135deg, #ff758c, #ffb199);
-  color: white;
-}
-
-.container {
-  margin-top: 80px;
-  position: relative;
-  z-index: 2;
-}
-
-button {
-  padding: 15px 30px;
-  font-size: 20px;
-  border: none;
-  border-radius: 30px;
-  cursor: pointer;
-  margin: 20px;
-}
-
-#yes { background-color: #ff2e63; color: white; }
-#no { background-color: #333; color: white; position: absolute; }
-
-/* قلوب تمطر */
-.heart {
-  position: absolute;
-  font-size: 24px;
-  animation: fall linear forwards;
-}
-
-@keyframes fall {
-  to {
-    transform: translateY(100vh);
-    opacity: 0;
-  }
-}
-
-/* نافذة الرسالة السرية */
-#secretBox {
-  display: none;
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  background: rgba(0,0,0,0.8);
-  padding: 30px;
-  border-radius: 20px;
-  z-index: 5;
-}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>عادي… ولا يهمك 💛 — قصة ولد وبنت</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
 
-<!-- أغنية -->
-<iframe width="0" height="0"
-src="https://www.youtube.com/embed/0LJtq0iSxqY?autoplay=1&loop=1&playlist=0LJtq0iSxqY">
-</iframe>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">عادي… ولا يهمك 💛</div>
+    <div class="top-actions">
+      <button id="muteBtn" class="icon-btn" title="كتم الصوت">🔊</button>
+      <button id="restartBtn" class="icon-btn" title="إعادة القصة">↺</button>
+    </div>
+  </header>
 
-<div class="container">
+  <div id="progress"><div id="progressFill"></div></div>
 
-<h1 id="message">
-أنتِ أجمل صدفة صارت بحياتي 💞
-</h1>
-
-<button id="yes" onclick="loveFinal()">نعم 💘</button>
-<button id="no">لا 🙈</button>
-
-<br>
-
-<button onclick="askPassword()">رسالة سرية 🔒</button>
-
+  <main id="stage"></main>
 </div>
 
-<!-- صندوق الرسالة السرية -->
-<div id="secretBox">
-<h2>اكتب كلمة السر 💌</h2>
-<input type="password" id="password">
-<br><br>
-<button onclick="checkPassword()">فتح</button>
-<p id="secretMessage"></p>
-</div>
+<div id="modalRoot"></div>
 
-<script>
-/* رسائل متغيرة */
-const messages = [
-  "أنتِ أجمل صدفة صارت بحياتي 💞",
-  "كل يوم معك أحلى من اللي قبله 😌",
-  "ضحكتك هي مكاني المفضل ❤️",
-  "قلبي اختارك… ولسه كل يوم يختارك 💗"
-];
-
-let i = 0;
-setInterval(() => {
-  i = (i + 1) % messages.length;
-  document.getElementById("message").innerText = messages[i];
-}, 2500);
-
-/* زر لا يهرب */
-const noBtn = document.getElementById("no");
-noBtn.addEventListener("click", () => {
-  const x = Math.random() * window.innerWidth * 0.8;
-  const y = Math.random() * window.innerHeight * 0.8;
-  noBtn.style.left = x + "px";
-  noBtn.style.top = y + "px";
-});
-
-/* قلوب تمطر */
-function createHeart() {
-  const heart = document.createElement("div");
-  heart.className = "heart";
-  heart.innerHTML = "💖";
-  heart.style.left = Math.random() * 100 + "vw";
-  heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
-  document.body.appendChild(heart);
-
-  setTimeout(() => heart.remove(), 5000);
-}
-setInterval(createHeart, 200);
-
-/* انفجار قلوب */
-function explodeHearts() {
-  for (let i = 0; i < 80; i++) {
-    const heart = document.createElement("div");
-    heart.innerHTML = "💖";
-    heart.style.position = "absolute";
-    heart.style.fontSize = "30px";
-    heart.style.left = "50%";
-    heart.style.top = "50%";
-
-    const angle = Math.random() * 2 * Math.PI;
-    const distance = Math.random() * 500;
-
-    heart.animate([
-      { transform: "translate(0,0)", opacity: 1 },
-      {
-        transform: `translate(${Math.cos(angle)*distance}px,
-                               ${Math.sin(angle)*distance}px)`,
-        opacity: 0
-      }
-    ], {
-      duration: 1200,
-      easing: "ease-out"
-    });
-
-    document.body.appendChild(heart);
-    setTimeout(() => heart.remove(), 1200);
-  }
-}
-
-/* رسالة سرية */
-function askPassword() {
-  document.getElementById("secretBox").style.display = "block";
-}
-
-function checkPassword() {
-  const pass = document.getElementById("password").value;
-
-  if (pass === "1205201") {
-    explodeHearts();
-
-    document.getElementById("secretMessage").innerHTML =
-      "💌 بحبك أكثر مما تتخيلي… وأبغى أعيش كل حياتي جنبك 💖";
-  } else {
-    document.getElementById("secretMessage").innerHTML =
-      "كلمة السر غلط 😜 جرّبي مرة ثانية";
-  }
-}
-
-/* النهاية */
-function loveFinal() {
-  document.body.innerHTML = `
-  <div style="
-    height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    text-align:center;
-    font-size:30px;
-    background: linear-gradient(135deg,#ff758c,#ffb199);
-    color:white;
-  ">
-  كنت عارف إنك رح تختاري نعم 😌💖<br><br>
-  بحبك للأبد ✨💞
-  </div>`;
-}
-</script>
-
+<script src="app.js"></script>
 </body>
-  </html>
+</html>
